@@ -1,4 +1,7 @@
-﻿using DesignPatterns.Models;
+﻿using DesignPattern.Factories;
+using DesignPatterns.Factories;
+using DesignPatterns.ModelBuilders;
+using DesignPatterns.Models;
 using DesignPatterns.Repositories;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.Extensions.Logging;
@@ -16,6 +19,8 @@ namespace DesignPatterns.Controllers
 
         private readonly IVehicleRepository _vehicleRepository;
 
+
+
         public HomeController(IVehicleRepository vehicleRepository,ILogger<HomeController> logger)
         {
             _vehicleRepository = vehicleRepository;
@@ -32,17 +37,44 @@ namespace DesignPatterns.Controllers
             return View(model);
         }
 
+
+
+        private CarFactory selectFactory (string model)
+        {
+            return model.ToLower() switch
+            {
+                "mustang" => new FordMustangFactory(),
+                "explorer" => new FordExplorerFactory(),
+                "escape" => new FordEscapeFactory(),
+                 _ => throw new ArgumentException("Unkown model"),
+            };
+        }
+
+
         [HttpGet]
         public IActionResult AddMustang()
         {
-            _vehicleRepository.AddVehicle(new Car("red","Ford","Mustang"));
+            var car = selectFactory("mustang")
+                .Create();
+            _vehicleRepository.AddVehicle(car);
             return Redirect("/");
         }
 
         [HttpGet]
         public IActionResult AddExplorer()
         {
-            _vehicleRepository.AddVehicle(new Car("red", "Ford", "Explorer"));
+            var car = selectFactory("explorer")
+                .Create();
+            _vehicleRepository.AddVehicle(car);
+            return Redirect("/");
+        }
+
+        [HttpGet]
+        public IActionResult AddEscape()
+        {
+            var car = selectFactory("escape")
+                .Create();
+            _vehicleRepository.AddVehicle(car);
             return Redirect("/");
         }
 

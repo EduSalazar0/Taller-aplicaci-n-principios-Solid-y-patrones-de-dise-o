@@ -40,6 +40,9 @@
             @vehicle.Color
         </td>
         <td>
+            @((vehicle as Car).Year)
+        </td>
+        <td>
             @vehicle.Gas.ToString("N1")
         </td>
         <td>
@@ -63,4 +66,5 @@
 
     <a href="/Home/AddMustang">Add Mustang</a>
     <a href="/Home/AddExplorer">Add Explorer</a>
+    <a href="/Home/AddEscape">Add Escape</a>
 </div>
